@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#123e35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi Negocio GT">
@@ -12,12 +13,12 @@
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="icon" href="./assets/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 <title>Mi Negocio GT · Prueba de instalación</title>
-<script defer src="./app.js"></script>
+<script defer src="./app.js?v=2"></script>
 </head>
 <body>
-<header><div class="brand"><img src="./assets/icon-192.png" alt=""><span>Mi Negocio <b>GT</b><small>V16 · Prueba de instalación</small></span></div></header>
+<header><div class="brand"><img src="./assets/icon-192.png" alt=""><span>Mi Negocio <b>GT</b><small>V16 · Prueba de instalación 0.2</small></span></div></header>
 <main>
 <section class="install-hero">
 <div class="install-brand"><img src="./assets/logo.jpg" alt="Mi Negocio GT"></div>
@@ -25,13 +26,10 @@
 <span class="pill">Entorno de demostración</span>
 <h1>Tu negocio, en tu dispositivo</h1>
 <p id="intro">Agrega Mi Negocio GT a tu pantalla de inicio para abrirlo como una aplicación.</p>
-<button id="install" class="button" type="button">Instalar aplicación</button>
+<button id="install" class="button" type="button">Ver opciones de instalación</button>
 <div id="installed" hidden class="notice" role="status">Estás viendo Mi Negocio GT en modo aplicación.</div>
 <div id="status" class="status-line" role="status"></div>
-<section id="help" hidden class="section" aria-live="polite">
-<h2>Cómo instalar en tu dispositivo</h2>
-<ol id="steps" class="device-help"></ol>
-</section>
+<button type="button" id="manual-help" class="ghost help-link">Ver instrucciones para otro navegador</button>
 <p class="auth-note spaced">Esta prueba no solicita contraseñas ni conecta con empresas reales.</p>
 </div>
 </section>
@@ -44,5 +42,26 @@
 </div>
 </section>
 </main>
+<dialog id="help" aria-labelledby="help-title" hidden>
+<div class="dialog-top"><h2 id="help-title">Cómo instalar Mi Negocio GT</h2><button id="close-help" type="button" class="ghost" aria-label="Cerrar instrucciones">✕</button></div>
+<label for="device">Selecciona tu dispositivo o navegador</label>
+<select id="device">
+<option value="ios">iPhone / iPad · Safari y otros navegadores</option>
+<option value="android">Android · Chrome, Brave u otros</option>
+<option value="samsung">Android · Samsung Internet</option>
+<option value="firefoxAndroid">Android · Firefox</option>
+<option value="chromium">Computadora · Chrome, Brave u Opera</option>
+<option value="edge">Computadora · Microsoft Edge</option>
+<option value="safariMac">Mac · Safari</option>
+<option value="firefoxDesktop">Computadora · Firefox u otro navegador</option>
+<option value="inApp">WhatsApp, Instagram o Facebook</option>
+</select>
+<p id="guide-note" class="guide-note"></p>
+<ol id="steps" class="device-help"></ol>
+<div class="guide-actions"><button id="copy-link" type="button" class="secondary">Copiar enlace</button><button id="done-help" type="button">Entendido</button></div>
+<div id="copy-status" role="status" class="status-line"></div>
+<div id="copy-fallback" hidden><label for="public-url">Mantén presionado o selecciona y copia:</label><input id="public-url" readonly type="url" value="https://mirvox.digital/pruebas-mng/"></div>
+</dialog>
+<noscript><p class="noscript-note">Para instalar, usa el menú de tu navegador: busca Agregar a Inicio, Instalar aplicación o Añadir al Dock, según tu equipo. Puedes seguir usando la web.</p></noscript>
 <footer>Mi Negocio GT · Prueba independiente · Sin operaciones reales</footer>
 </body></html>
